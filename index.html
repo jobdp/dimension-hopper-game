@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IQRA PRIZE GIVING DAY</title>
+    <style>
+        .body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #2196f3 0%, #03a9f4 100%);
+            color: #fff;
+            text-align: center;
+            /* padding: 100px; */
+
+            background-size: 1200px;}
+         
+        p {
+            color: #8dce156e;
+            font-size: 50px;
+            text-shadow: 2px 2px #f50057;
+            margin-top: 400px;
+        }
+        .btn {
+            padding: 10px 70px;
+            margin: 30px;
+            background-color: red ;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background-color: #0288d1;
+        }
+        #questionList {
+            display: none;
+        }
+        #timer {
+            font-size: 2em;
+            color: #ffeb3b;
+            margin-bottom: 20px;
+        }
+        #introduction{
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #2196f3 0%, #03a9f4 100%);
+            color: #fff;
+            text-align: center;
+            padding: 80px;
+            background-image: url(../html/pics/iqqqra.webp);
+            background-size: 1200px;
+            
+        }
+    
+        .btnn {
+            padding: 40px 100px;
+            margin: 30px;
+            background-color: bl;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+            font-size: 2em;
+            transition: 0.3s;
+        }
+        .btnn:hover {
+            background-color: #0288d1;
+        }
+        .mariam{
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Introduction Page -->
+    <div id="introduction">
+        <!-- <h1>QUIZ QUIZ QUIZ</h1> -->
+        <p>Press 'Start' to kick off the quiz!.</p>
+        <button class="btnn" onclick="startQuiz()" style="background-color: #fff; color: #2196f3;">Start</button>
+    </div>
+
+    <!-- Question List Page -->
+<div class="body">
+    <div id="questionList">
+        <h1>PICK A QUESTION!!!!!!!</h1>
+        <div id="questionButtons"></div>
+        <button class="btn" onclick="goBack()">Back to home</button>
+    </div>
+
+    <!-- Question Page -->
+     <div class="mariam">
+    <div id="questionPage" style="display: none;">
+        <h2 id="questionTitle">Question</h2>
+        <div id="timer"></div>
+        <div id="questionContent"></div>
+        <button class="btn" onclick="goBack()">Back to Questions</button>
+    </div>
+</div>
+    <!-- Prize Page -->
+    <div id="prizePage" style="display: none;">
+        <h1>🎉 Congratulations! 🎉</h1>
+        <p>You won a prize!</p>
+        <p>Do you want to open your prize?</p>
+        <button class="btn" onclick="openPrize()">Yes, Open</button>
+        <button class="btn" onclick="restartQuiz()">No, Restart</button>
+        <div id="prizeMessage" style="display: none; margin-top: 20px;"></div> <!-- Hidden prize message -->
+    </div>
+
+    <!-- Timer Variables -->
+    <script>
+        let timer;
+        let timeLeft = 30;
+
+        // Timer function
+        function startTimer() {
+            timeLeft = 30;
+            document.getElementById('timer').innerText = `Time left: ${timeLeft}s`;
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').innerText = `Time left: ${timeLeft}s`;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert('Time is up! Moving to the next question.');
+                    goBack();
+                }
+            }, 1000);
+        }
+
+        // To store quiz questions and prizes
+        const questions = [
+            {
+                question: "What is the capital of France?",
+                options: ["Paris", "London", "Berlin", "Madrid"],
+                correct: 0, // Index of the correct answer
+                prize: "A trip to Paris"
+            },
+            {
+                question: "Which planet is known as the Red Planet?",
+                options: ["Earth", "Mars", "Jupiter", "Venus"],
+                correct: 1,
+                prize: "A telescope"
+            },
+            {
+                question: "Who wrote 'To Kill a Mockingbird'?",
+                options: ["Harper Lee", "J.K. Rowling", "Ernest Hemingway", "F. Scott Fitzgerald"],
+                correct: 0,
+                prize: "A book collection"
+            },
+            {
+                question: "What is the square root of 64?",
+                options: ["6", "7", "8", "9"],
+                correct: 2,
+                prize: "$100"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+            {
+                question: "What year did Nigeria gain independence?",
+                options: ["1960", "1959", "1963", "1961"],
+                correct: 0,
+                prize: "A national flag"
+            },
+        ];
+
+        let currentQuestion = -1;
+
+        // Start the quiz
+        function startQuiz() {
+            document.getElementById('introduction').style.display = 'none';
+            showQuestionList();
+        }
+
+        // Show list of questions to pick from
+        function showQuestionList() {
+            const questionList = document.getElementById('questionList');
+            const questionButtons = document.getElementById('questionButtons');
+            questionButtons.innerHTML = ''; // Clear previous buttons
+
+            questions.forEach((q, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn';
+                btn.innerText = `Question ${index + 1}`;
+                btn.onclick = () => showQuestion(index);
+                questionButtons.appendChild(btn);
+            });
+
+            questionList.style.display = 'block'; // Show question list
+            document.getElementById('questionPage').style.display = 'none'; // Hide question page
+        }
+
+        // Display selected question
+        function showQuestion(index) {
+            currentQuestion = index;
+            const question = questions[index];
+            document.getElementById('questionTitle').innerText = `Question ${index + 1}`;
+            let optionsHtml = '';
+
+            question.options.forEach((option, i) => {
+                optionsHtml += `<button class="btn" id="option${i}" onclick="checkAnswer(${i})">${option}</button>`;
+            });
+
+            document.getElementById('questionContent').innerHTML = `<p>${question.question}</p>${optionsHtml}`;
+            document.getElementById('questionPage').style.display = 'block'; // Show the question page
+            document.getElementById('questionList').style.display = 'none'; // Hide question list
+            startTimer(); // Start the timer when the question is shown
+        }
+
+        // Check the answer
+        function checkAnswer(optionIndex) {
+            clearInterval(timer); // Stop the timer
+            const correct = questions[currentQuestion].correct;
+            if (optionIndex === correct) {
+                showPrizePage();
+            } else {
+                alert('Wrong answer!');
+                disableOptions(); // Disable all options after wrong answer
+                goBack(); // Go back to question list after wrong answer
+            }
+        }
+
+        // Disable options after selecting a wrong answer
+        function disableOptions() {
+            const options = document.querySelectorAll('#questionContent .btn');
+            options.forEach(option => option.disabled = true); // Disable all option buttons
+        }
+
+        // Show the prize page
+        function showPrizePage() {
+            document.getElementById('prizeMessage').style.display = 'none'; // Hide prize message at first
+            document.getElementById('prizePage').style.display = 'block'; // Show prize page
+            document.getElementById('questionPage').style.display = 'none'; // Hide question page
+        }
+
+        // Open the prize
+        function openPrize() {
+            const prizeMessage = `You won ${questions[currentQuestion].prize}!`;
+            document.getElementById('prizeMessage').innerText = prizeMessage;
+            document.getElementById('prizeMessage').style.display = 'block'; // Show the prize message
+        }
+
+        // Go back to the question list
+        function goBack() {
+            clearInterval(timer); // Stop the timer
+            document.getElementById('questionPage').style.display = 'none'; // Hide question
+            showQuestionList(); // Show list again
+        }
+
+        // Restart the quiz
+        function restartQuiz() {
+            currentQuestion = -1;
+            document.getElementById('prizePage').style.display = 'none'; // Hide prize page
+            showQuestionList(); // Reset to the question list
+        }
+    </script>
+    
+</div>
+</body>
+</html>
